@@ -22,14 +22,21 @@ const SAMPLE_CONTACTS: ChatContact[] = [
   },
   // Add more sample contacts as needed
 ]
-
+const SAMPLE_MESSAGES: ChatMessageType[] = [
+  {
+    id: '1',
+    role: 'assistant',
+    content: 'Hello! How can I assist you today?',
+    timestamp: new Date(Date.now() - 1000 * 60 * 5), // 5 minutes ago
+  },
+]
 
 export default function Dashboard() {
   const { user, logout } = useAuth()
   const router = useRouter()
-  const [activeContactId, setActiveContactId] = useState<string>('')
+  const [activeContactId, setActiveContactId] = useState<string>(SAMPLE_CONTACTS[0].id)
   const [message, setMessage] = useState('')
-  const [chatHistory, setChatHistory] = useState<ChatMessageType[]>([])
+  const [chatHistory, setChatHistory] = useState<ChatMessageType[]>(SAMPLE_MESSAGES)
   const chatContainerRef = useRef<HTMLDivElement>(null)
   const [isTyping, setIsTyping] = useState(false)
 
