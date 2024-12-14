@@ -14,7 +14,7 @@ export function ChatMessage({ message, isLast }: ChatMessageProps) {
   return (
     <div className={`flex gap-3 ${isUser ? 'flex-row-reverse' : ''}`}>
       <Avatar className="h-8 w-8 flex-shrink-0">
-        <AvatarImage src={isUser ? "/placeholder-user.jpg" : "/placeholder-ai.jpg"} />
+        <AvatarImage src={isUser ? "https://thumbs.dreamstime.com/b/vector-illustration-isolated-white-background-user-profile-avatar-black-line-icon-user-profile-avatar-black-solid-icon-121102166.jpg" : "https://t3.ftcdn.net/jpg/08/55/68/44/360_F_855684426_60uykym0JE56Acxcj3mgl7CCZ4Ixbmzg.jpg"} />
         <AvatarFallback>{isUser ? "ME" : "AI"}</AvatarFallback>
       </Avatar>
       <div className={`flex flex-col gap-1 ${isUser ? 'items-end' : 'items-start'}`}>

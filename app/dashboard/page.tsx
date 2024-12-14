@@ -15,7 +15,7 @@ const SAMPLE_CONTACTS: ChatContact[] = [
   {
     id: '1',
     name: 'AI Assistant',
-    avatar: '/placeholder-ai.jpg',
+    avatar: './favicon.ico',
     status: 'online',
     lastMessage: 'How can I help you today?',
     lastMessageTime: new Date(),
@@ -23,51 +23,13 @@ const SAMPLE_CONTACTS: ChatContact[] = [
   // Add more sample contacts as needed
 ]
 
-const SAMPLE_MESSAGES: ChatMessageType[] = [
-  {
-    id: '1',
-    role: 'assistant',
-    content: 'Hello! How can I assist you today?',
-    timestamp: new Date(Date.now() - 1000 * 60 * 5), // 5 minutes ago
-  },
-  {
-    id: '2',
-    role: 'user',
-    content: 'Can you show me some sample images?',
-    timestamp: new Date(Date.now() - 1000 * 60 * 4), // 4 minutes ago
-    status: 'read',
-  },
-  {
-    id: '3',
-    role: 'assistant',
-    content: 'Here are some sample images for you:',
-    timestamp: new Date(Date.now() - 1000 * 60 * 3), // 3 minutes ago
-    attachments: [
-      { type: 'image', url: '/placeholder.svg?height=400&width=600', name: 'Sample Image 1' },
-      { type: 'image', url: '/placeholder.svg?height=400&width=600&text=Image 2', name: 'Sample Image 2' },
-      { type: 'image', url: '/placeholder.svg?height=400&width=600&text=Image 3', name: 'Sample Image 3' },
-    ],
-  },
-  {
-    id: '4',
-    role: 'user',
-    content: 'These look great! Can you explain more about **image processing**?',
-    timestamp: new Date(Date.now() - 1000 * 60 * 2), // 2 minutes ago
-    status: 'delivered',
-  },
-  {
-    id: '5',
-    role: 'assistant',
-    content: 'Of course! **Image processing** is a method to perform some operations on an image, in order to get an enhanced image or to extract some useful information from it. It is a type of signal processing in which input is an image and output may be image or characteristics/features associated with that image.\n\nSome common image processing techniques include:\n\n1. **Image resizing**\n2. **Color adjustments**\n3. **Noise reduction**\n4. **Edge detection**\n5. **Image segmentation**',
-    timestamp: new Date(Date.now() - 1000 * 60), // 1 minute ago
-  },
-]
+
 export default function Dashboard() {
   const { user, logout } = useAuth()
   const router = useRouter()
-  const [activeContactId, setActiveContactId] = useState(SAMPLE_CONTACTS[0].id)
+  const [activeContactId, setActiveContactId] = useState<string>('')
   const [message, setMessage] = useState('')
-  const [chatHistory, setChatHistory] = useState<ChatMessageType[]>(SAMPLE_MESSAGES)
+  const [chatHistory, setChatHistory] = useState<ChatMessageType[]>([])
   const chatContainerRef = useRef<HTMLDivElement>(null)
   const [isTyping, setIsTyping] = useState(false)
 
@@ -108,7 +70,7 @@ export default function Dashboard() {
         content: response.output,
         timestamp: new Date(),
         attachments: response.output.toLowerCase().includes('image') 
-          ? [{ type: 'image', url: '/placeholder.svg?height=400&width=600&text=AI Generated Image', name: 'AI Generated Image' }] 
+          ? [{ type: 'image', url: 'https://ai-w-pro.s3.amazonaws.com/icons/original/3sK3mMnfIEW4KSyaIwQzuEqW4ZxZO9CNy4X8V8rJkeloTXmSA.png?height=400&width=600&text=AI Generated Image', name: 'AI Generated Image' }] 
           : undefined
       }
 
@@ -156,7 +118,7 @@ export default function Dashboard() {
           ref={chatContainerRef}
           className="flex-1 overflow-y-auto p-6 space-y-6"
         >
-          {chatHistory.map((msg, idx) => (
+          {chatHistory?.map((msg, idx) => (
             <ChatMessage 
               key={msg.id} 
               message={msg}

@@ -1,10 +1,10 @@
 import axios from 'axios';
 
-
+const URL =process.env.NEXT_PUBLIC_URL
 export async function sendMessage(message: string) {
   try {
     const response = await axios.post(
-      'http://localhost:3001/api/',
+      `${URL}/api/`,
    { message: message}
     );
     console.log(response.data.outputs[0].outputs[0].artifacts.message);

@@ -6,6 +6,7 @@ const API_TOKEN = process.env.NEXT_PUBLIC_API_TOKEN;
 
 export async function POST(req: NextRequest) {
     const message = await req.json();
+    console.log(message)
     try {
         const response = await axios.post(
             API_URL,
