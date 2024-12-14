@@ -70,15 +70,26 @@ export default function Dashboard() {
 
     try {
       const response = await sendMessage(message)
+      const imageUrls = response.output.match(/https?:\/\/[^\s)]+/g) || [];
 
+      // Process attachments, fixing trailing parentheses or characters
+      const videoIds = imageUrls.map((url: string) => {
+          const match = url.match(/(?:\?v=|youtu\.be\/)([^&]+)/);
+          return match ? match[1] : null; // Extract the video ID
+      }).filter((id:string )=> id !== null); // Filter out any null values
+
+      const attachments = videoIds.map((id: string) => ({
+          type: 'video',
+          url: `https://www.youtube.com/embed/${id}`,
+          name: 'YouTube Video'
+      }));
+      console.log("misu",attachments)
       const newAssistantMessage: ChatMessageType = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
         content: response.output,
         timestamp: new Date(),
-        attachments: response.output.toLowerCase().includes('image') 
-          ? [{ type: 'image', url: 'https://ai-w-pro.s3.amazonaws.com/icons/original/3sK3mMnfIEW4KSyaIwQzuEqW4ZxZO9CNy4X8V8rJkeloTXmSA.png?height=400&width=600&text=AI Generated Image', name: 'AI Generated Image' }] 
-          : undefined
+        attachments:  attachments.length > 0 ? attachments : undefined
       }
 
       setChatHistory(prev => [...prev, newAssistantMessage])
