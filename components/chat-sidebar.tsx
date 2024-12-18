@@ -19,7 +19,7 @@ export function ChatSidebar({ contacts, activeContactId, onSelectContact }: Chat
         <Button variant="ghost" className="w-full justify-between text-gray-300">
           <div className="flex items-center gap-2">
             <MessageSquare className="h-5 w-5" />
-            <span>Recent Chats</span>
+            <span>Cource List </span>
           </div>
           <ChevronDown className="h-4 w-4 opacity-50" />
         </Button>

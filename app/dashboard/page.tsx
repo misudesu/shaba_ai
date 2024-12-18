@@ -10,12 +10,12 @@ import { sendMessage } from '@/utils/api'
 import { ChatSidebar } from '@/components/chat-sidebar'
 import { ChatMessage } from '@/components/chat-message'
 import type { ChatMessage as ChatMessageType, ChatContact } from '@/types/chat'
-import { Plus, Send, Video } from 'lucide-react'
+import {  Send, Video } from 'lucide-react'
 const SAMPLE_CONTACTS: ChatContact[] = [
   {
     id: '1',
-    name: 'AI Assistant',
-    avatar: './favicon.ico',
+    name: 'Yotor Church',
+    avatar: 'https://i.ibb.co/86Q6xCZ/yotor-cms.png',
     status: 'online',
     lastMessage: 'How can I help you today?',
     lastMessageTime: new Date(),
@@ -119,7 +119,7 @@ export default function Dashboard() {
       <div className="flex-1 flex flex-col">
         <header className="h-16 flex items-center justify-between px-6 border-b border-gray-800">
           <div className="flex items-center gap-3">
-            <h1 className="text-lg font-semibold">Simple Chat</h1>
+            <h1 className="text-lg font-semibold">Shaba</h1>
             <span className="text-xs px-2 py-1 rounded-full bg-gray-800">AI Assistant</span>
           </div>
           <div className="flex items-center gap-3">
@@ -127,7 +127,8 @@ export default function Dashboard() {
               <Video className="h-5 w-5" />
             </Button>
             <Button variant="ghost" size="icon" onClick={logout}>
-              <Plus className="h-5 w-5" />
+              {/* <Plus className="h-5 w-5" /> */}
+               Logout
             </Button>
           </div>
         </header>
