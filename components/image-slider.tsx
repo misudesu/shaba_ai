@@ -1,8 +1,8 @@
 'use client'
-
 import { useState } from 'react'
 // import Image from 'next/image'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import Image from 'next/image';
 
 interface ImageSliderProps {
   images: { url: string; name: string }[]
@@ -30,13 +30,14 @@ export function ImageSlider({ images }: ImageSliderProps) {
   return (
     <div className="relative w-full h-64 mb-4">
       <div className="absolute top-0 left-0 w-full h-full">
-     
+ 
          {/* <video controls     width='100%'
             height='auto'>
             <source src={`${images[currentIndex].url}`} type="video/mp4" />
             <source src={`${images[currentIndex].url}`} type="video/ogg" />
             <p>Your browser does not support HTML video. Please upgrade your browser.</p>
          </video> */}
+         {images[currentIndex].name==='Video' ?
          <iframe
         width="100%"
         height="100%"
@@ -46,13 +47,17 @@ export function ImageSlider({ images }: ImageSliderProps) {
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen
       ></iframe>
-        {/* <Image
-          src={images[currentIndex].url}
-          alt={images[currentIndex].name}
-         layout="fill"
-      objectFit="cover"
-          className="rounded-t-lg"
-        /> */}
+      :
+
+<Image
+  src={`${images[currentIndex].url}`}
+  alt={`${images[currentIndex].name}`}
+ layout="fill"
+objectFit="cover"
+  className="rounded-t-lg"
+/>
+
+         }
       
       </div>
       {images.length > 1 && (
@@ -80,6 +85,7 @@ export function ImageSlider({ images }: ImageSliderProps) {
               />
             ))}
           </div>
+        
         </>
       )}
     </div>

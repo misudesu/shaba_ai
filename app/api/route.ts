@@ -1,7 +1,7 @@
 import axios from "axios";
 import { NextRequest, NextResponse } from "next/server";
 
-const API_URL = 'https://api.langflow.astra.datastax.com/lf/687b3f98-3fee-4782-a23a-42e43e13e8bb/api/v1/run/463fbfc5-8a35-4351-9cf6-4ec85f755309';
+const API_URL = 'https://api.langflow.astra.datastax.com/lf/687b3f98-3fee-4782-a23a-42e43e13e8bb/api/v1/run/b4a78a38-8cc3-4672-b4ad-e79b0acf8704';
 const API_TOKEN = process.env.NEXT_PUBLIC_API_TOKEN;
 
 export async function POST(req: NextRequest) {

@@ -5,7 +5,7 @@ export interface ChatMessage {
     timestamp: Date
     status?: 'sent' | 'delivered' | 'read'
     attachments?: {
-      type: 'image' | 'file'
+      type: string
       url: string
       name: string
     }[]

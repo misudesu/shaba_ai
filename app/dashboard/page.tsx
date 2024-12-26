@@ -69,20 +69,50 @@ export default function Dashboard() {
     setIsTyping(true)
 
     try {
+   
+      const imageurl: { type: string; url: string; name: string }[] = [];
+      let attachments = [];
       const response = await sendMessage(message)
       const imageUrls = response.output.match(/https?:\/\/[^\s)]+/g) || [];
-
+  imageUrls.forEach((url: string) => {
+    if (/\.(png|jpeg|jpg)$/.test(url)) {
+        // If the URL ends with png, jpeg, or jpg, add it to attachments as an image
+        imageurl.push({
+            type: 'image',
+            url: url, // Use the URL directly
+            name: 'Image'
+        });
+    } else {
+        // Otherwise, check for video IDs
+        const match = url.match(/(?:\?v=|youtu\.be\/)([^&]+)/);
+        if (match) {
+          imageurl.push( {
+            type: 'video',
+            url: `https://www.youtube.com/embed/${match[1]}` , // Use the URL directly
+            name: 'Video'
+        }); // Extract the video ID
+        }
+      //   videoIds = imageUrls.map((url: string) => {
+      //     const match = url.match(/(?:\?v=|youtu\.be\/)([^&]+)/);
+      //     return match ? match[1] : null; // Extract the video ID
+      // }).filter((id:string )=> id !== null); // Filter out any null values
+      
+    }
+});
       // Process attachments, fixing trailing parentheses or characters
-      const videoIds = imageUrls.map((url: string) => {
-          const match = url.match(/(?:\?v=|youtu\.be\/)([^&]+)/);
-          return match ? match[1] : null; // Extract the video ID
-      }).filter((id:string )=> id !== null); // Filter out any null values
+     
+      // attachments = videoIds.map((id: string) => ({
+      //     type: 'video',
+      //     url: `https://www.youtube.com/embed/${id}`,
+      //     name: 'video'
+      // }));
 
-      const attachments = videoIds.map((id: string) => ({
-          type: 'video',
-          url: `https://www.youtube.com/embed/${id}`,
-          name: 'YouTube Video'
-      }));
+      attachments=imageurl.map((url)=>({
+        type: url.type,
+        url: url?.url, // Use the URL directly
+        name: url.name
+    }));
+
       console.log("misu",attachments)
       const newAssistantMessage: ChatMessageType = {
         id: (Date.now() + 1).toString(),
