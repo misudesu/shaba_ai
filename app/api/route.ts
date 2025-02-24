@@ -1,7 +1,7 @@
 import axios from "axios";
 import { NextRequest, NextResponse } from "next/server";
 
-const API_URL = 'https://api.langflow.astra.datastax.com/lf/687b3f98-3fee-4782-a23a-42e43e13e8bb/api/v1/run/22955789-f50f-4498-af0e-c91f90637776';
+const API_URL = "https://api.langflow.astra.datastax.com/lf/76951f15-f5e8-4083-9fe8-b10a5a7e805a/api/v1/run/49656a8c-2178-4158-be20-7974351caf14?stream=false"
 const API_TOKEN = process.env.NEXT_PUBLIC_API_TOKEN;
 
 export async function POST(req: NextRequest) {
@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
         const response = await axios.post(
             API_URL,
             {
-                "input_value": `${message.message}`,
+                "input_value": `${message.message || "What is the document is about?"}`,
                 "output_type": "chat",
                 "input_type": "chat",
                 "tweaks": {

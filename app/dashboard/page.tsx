@@ -10,7 +10,7 @@ import { sendMessage } from '@/utils/api'
 import { ChatSidebar } from '@/components/chat-sidebar'
 import { ChatMessage } from '@/components/chat-message'
 import type { ChatMessage as ChatMessageType, ChatContact } from '@/types/chat'
-import {  Send, Video } from 'lucide-react'
+import {  Send } from 'lucide-react'
 const SAMPLE_CONTACTS: ChatContact[] = [
   {
     id: '1',
@@ -67,7 +67,7 @@ export default function Dashboard() {
     setChatHistory(prev => [...prev, newUserMessage])
     setMessage('')
     setIsTyping(true)
-
+ 
     try {
    
       const imageurl: { type: string; url: string; name: string }[] = [];
@@ -123,17 +123,20 @@ export default function Dashboard() {
       }
 
       setChatHistory(prev => [...prev, newAssistantMessage])
+  
     } catch (error) {
       console.error('Error sending message:', error)
+      
       const errorMessage: ChatMessageType = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: 'Sorry, I encountered an error. Please try again.',
+        content: 'Sorry, Network problam! Please try again.',
         timestamp: new Date()
       }
       setChatHistory(prev => [...prev, errorMessage])
     } finally {
       setIsTyping(false)
+
     }
   }
 
@@ -153,9 +156,7 @@ export default function Dashboard() {
             <span className="text-xs px-2 py-1 rounded-full bg-gray-800">AI Assistant</span>
           </div>
           <div className="flex items-center gap-3">
-            <Button variant="ghost" size="icon">
-              <Video className="h-5 w-5" />
-            </Button>
+           
             <Button variant="ghost" size="icon" onClick={logout}>
               {/* <Plus className="h-5 w-5" /> */}
                Logout
@@ -168,12 +169,26 @@ export default function Dashboard() {
           className="flex-1 overflow-y-auto p-6 space-y-6"
         >
           {chatHistory?.map((msg, idx) => (
+            <>
+          
             <ChatMessage 
               key={msg.id} 
               message={msg}
+              isTyping={isTyping}
               isLast={idx === chatHistory.length - 1 && isTyping}
             />
+            </>
           ))}
+            {isTyping && (
+        <div className="flex gap-3">
+         
+          <div className="flex flex-col gap-1 items-start">
+            <div className="bg-gray-800 text-gray-100 px-4 py-2 rounded-lg max-w-md animate-pulse">
+              Yotor is writing...
+            </div>
+          </div>
+        </div>
+      )}
         </div>
 
         <footer className="p-4 border-t border-gray-800">
